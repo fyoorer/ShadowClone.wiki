@@ -46,3 +46,23 @@ puredns resolve
 ```bash
 python shadowclone.py -i <SUBDOMAINS FILE> --split 100 -o <OUTPUT FILE> -c "/go/bin/puredns resolve {INPUT} --resolvers /function/resolvers.txt"
 ```
+
+`shadowbrute.py`
+
+This tool simply distributes a wordlist into 1mb chunks and distributes to functions 
+
+syntax is pretty simple:
+
+```bash
+usage: shadowbrute.py [-h] -d DOMAIN -w WORDLIST [-o OUTPUT]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -d DOMAIN, --domain DOMAIN
+  -w WORDLIST, --wordlist WORDLIST
+                        Path to local wordlist file
+  -o OUTPUT, --output OUTPUT
+                        Write output to a file
+```
+
+Just provide a domain name `-d`, a **local** wordlist file and output file path. The wordlist will be divided in chunks of 1mb each and distributed to cloud functions to run parallely. It just runs `puredns` which is already packaged in the default container image as well as uses a default resolvers file and prints out the results. If you have updated the container image, you will have to update the script accordingly.
