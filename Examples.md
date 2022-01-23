@@ -47,6 +47,9 @@ puredns resolve
 python shadowclone.py -i <SUBDOMAINS FILE> --split 100 -o <OUTPUT FILE> -c "/go/bin/puredns resolve {INPUT} --resolvers /function/resolvers.txt"
 ```
 
+
+---
+
 `shadowbrute.py`
 
 This tool simply distributes a wordlist into 1mb chunks and distributes to functions 
