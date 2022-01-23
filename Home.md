@@ -143,9 +143,7 @@ Build the image using `lithops build` command:
 lithops runtime build sc-runtime -f Dockerfile
 ```
 
-```ad-info
-The Dockerfile provided in this repo can be treated as a starting point. You are free to add any tools you wish to use. 
-```
+> The Dockerfile provided in this repo can be treated as a starting point. You are free to add any tools you wish to use. 
 
 Next, register the runtime in your cloud environment with the following command:
 
