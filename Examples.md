@@ -18,8 +18,11 @@ optional arguments:
 ```
 
 `-i` or `--input` -> is the path to your input file on your local machine. (Required)
+
 `s` or `--split` -> number of lines to keep per chunk of input file. Default=1000 (Optional)
+
 `-o` or `--output` -> write output to file. Default=stdout (Optional)
+
 `c` or `--command` ->  Command to execute on the cloud. It takes a special placeholder `{INPUT}` which will be replaced by a chunk of input file dynamically (Required)
 
 See examples below to get a better understanding
