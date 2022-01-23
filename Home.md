@@ -116,8 +116,8 @@ aws:
 aws_lambda:
  execution_role: arn:aws:iam::123123123123:role/lithops-execution-role #changeme
  region_name: us-east-1
- runtime_memory: 256
- runtime_timeout: 300
+ runtime_memory: 512
+ runtime_timeout: 330
   
 aws_s3:
  storage_bucket: mybucket #changeme
@@ -148,7 +148,7 @@ lithops runtime build sc-runtime -f Dockerfile
 Next, register the runtime in your cloud environment with the following command:
 
 ```
-lithops runtime create sc-runtime --memory 256 --timeout 300
+lithops runtime create sc-runtime --memory 512 --timeout 300
 ```
 
 Check runtime successfully registered
