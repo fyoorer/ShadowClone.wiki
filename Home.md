@@ -21,9 +21,8 @@ Use Cases
 ## Configuration
 There are two parts of configuration - Cloud and Local
 
-```ad-note
-Although the final script is cloud agnostic and should work with any supported platform, I have only tested it on AWS so far. Instructions for setting up GCP, Azure and IBM cloud environments will be added soon.
-```
+> Although the final script is cloud agnostic and should work with any supported platform, I have only tested it on AWS so far. Instructions for setting up GCP, Azure and IBM cloud environments will be added soon.
+
 
 ### Cloud
 
@@ -59,9 +58,9 @@ Although the final script is cloud agnostic and should work with any supported p
 	- One bucket is used for storing logs, runtime information etc. and the other bucket will be used for storing uploaded files
 
 
-```ad-info
-If you are using AWS and would like to control the costs to remain in the free tier budget, I highly recommend following [this article](https://matthewdf10.medium.com/so-you-want-to-use-the-aws-free-tier-2b2adac13952) and setting up some budgets and alerts.
-```
+
+> If you are using AWS and would like to control the costs to remain in the free tier budget, I highly recommend following [this article](https://matthewdf10.medium.com/so-you-want-to-use-the-aws-free-tier-2b2adac13952) and setting up some budgets and alerts.
+
 
 ### Local machine
 - Ensure docker is installed on your local machine. This is required for the initial setup only. 
