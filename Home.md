@@ -16,7 +16,7 @@ Use Cases
 ## Prerequisites
 - AWS/GCP/Azure/IBM cloud Account
 - Docker installed on local machine. (required for initial setup only)
-- Python 3.8+
+- Python 3.9
 
 ## Configuration
 There are two parts of configuration - Cloud and Local
@@ -148,7 +148,7 @@ lithops runtime build sc-runtime -f Dockerfile
 Next, register the runtime in your cloud environment with the following command:
 
 ```
-lithops runtime create sc-runtime --memory 512 --timeout 300
+lithops runtime deploy sc-runtime --memory 512 --timeout 300
 ```
 
 Check runtime successfully registered
@@ -160,7 +160,7 @@ Copy the runtime name displayed in the output. We will need it in the next step.
 
 Finally, update the `config.py` with the name of your runtime and the bucket:
 ```python
-LITHOPS_RUNTIME="lithops_v2-5-8_ke73/sc-runtime" #runtime name obtained from above
+LITHOPS_RUNTIME="sc-runtime" #runtime name obtained from above
 STORAGE_BUCKET="mytestbucket" #name of the 2nd bucket created above
 ```
 
