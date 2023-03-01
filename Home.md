@@ -3,7 +3,7 @@ ShadowClone is designed to delegate time consuming tasks to the cloud by distrib
 
 ShadowClone uses IBM's awesome Lithops library to distribute the workloads to serverless functions which is at the core of this tool. Effectively, it is a proof-of-concept script showcasing the power of cloud computing for performing our regular pentesting tasks. 
 
-Use Cases
+These are few of the use cases:
 1. DNS Bruteforce using a very large wordlist within seconds
 2. Fuzz through a huge wordlist using ffuf on a single host
 3. Fuzz a list of URLs on a single path all from different IP addresses
@@ -140,10 +140,14 @@ Now we need to build a container image with all our tools baked in which will be
 Build the image using `lithops build` command: 
 
 ```
-lithops runtime build sc-runtime -f Dockerfile
+lithops runtime build sc-runtime -f Dockerfile_v0.0
 ```
 
 > The Dockerfile provided in this repo can be treated as a starting point. You are free to add any tools you wish to use. 
+
+> Important!
+Make sure to match the python version in your local environment and the one specified in Dockerfile. If these mismatch, a runtime error will be thrown.
+
 
 Next, register the runtime in your cloud environment with the following command:
 
