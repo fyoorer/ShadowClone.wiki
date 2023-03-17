@@ -14,6 +14,7 @@ optional arguments:
   -o OUTPUT, --output OUTPUT
   -c COMMAND, --command COMMAND
                         command to execute
+   --no-split NOSPLIT    File to be used without splitting
 
 ```
 
@@ -24,6 +25,8 @@ optional arguments:
 `-o` or `--output` -> write output to file. Default=stdout (Optional)
 
 `c` or `--command` ->  Command to execute on the cloud. It takes a special placeholder `{INPUT}` which will be replaced by a chunk of input file dynamically (Required)
+
+`--no-split` -> A file that should be used as-is in all containers.
 
 See examples below to get a better understanding
 
@@ -37,20 +40,37 @@ ffuf
 python shadowclone.py -i <WORDLIST FILE> --split 300 -o <OUTPUT FILE> -c "/go/bin/ffuf -u https://www.example.com/FUZZ -w {INPUT} -s -ac"
 ```
 
+ffuf with a request stored in file and wordlist split in 50 lines per container:
+```bash
+python shadowclone.py -i <WORDLIST FILE> -s 50 --no-split <RAW REQUEST FILE> -c "/go/bin/ffuf -request {NOSPLIT} -w {INPUT}:FUZZ -fc 403"
+```
+
 nuclei
 ```bash
 python shadowclone.py -i <WEB DOMAINS FILE> --split 100 -o <OUTPUT FILE> -c "/go/bin/nuclei -l {INPUT} -t /nuclei-templates/technologies/tech-detect.yaml"
+```
+
+Newer versions of Nuclei need a place to write config files, this can be done as shown:
+```bash
+python shadowclone.py -i <WEB DOMAINS FILE> -c "nuclei -duc -l {INPUT} -t /nuclei-templates/technologies/tech-detect.yaml -config-directory /tmp/"
 ```
 
 puredns resolve
 ```bash
 python shadowclone.py -i <SUBDOMAINS FILE> --split 100 -o <OUTPUT FILE> -c "/go/bin/puredns resolve {INPUT} --resolvers /function/resolvers.txt"
 ```
+dnsx DNS bruteforcing
 
+```bash
+python shadowclone.py -i <WORDLIST FILE> -s 100 --no-split <RESOLVERS FILE> -c "dnsx -w {INPUT} -r {NOSPLIT} -d tesla.com -resp -silent"
+```
 
 ---
 
-`shadowbrute.py`
+*DEPRECATED* 
+This is not maintained anymore. 
+
+`shadowbrute.py` 
 
 This tool simply distributes a wordlist into 1mb chunks and distributes to functions 
 
