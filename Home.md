@@ -139,8 +139,8 @@ Now we need to build a container image with all our tools baked in which will be
 
 Build the image using `lithops build` command: 
 
-```
-lithops runtime build sc-runtime -f Dockerfile_v0.0
+```bash
+lithops runtime build sc-runtime -f Dockerfile
 ```
 
 > The Dockerfile provided in this repo can be treated as a starting point. You are free to add any tools you wish to use. 
