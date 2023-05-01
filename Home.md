@@ -175,7 +175,7 @@ Finally we are ready run some lambdas!
 **Usage**
 ```bash
 ⚡ python shadowclone.py -h
-usage: cloudcli.py [-h] -i INPUT [-s SPLITNUM] [-o OUTPUT] -c COMMAND
+usage: shadowclone.py [-h] -i INPUT [-s SPLITNUM] [-o OUTPUT] -c COMMAND
 
 optional arguments:
   -h, --help            show this help message and exit
