@@ -102,6 +102,7 @@ If you see this, that means Lithops is installed and working as intended.
 
 - Now to make lithops work with your cloud provider, create a configuration file at `~/.lithops/config`  and copy the following content into it
 
+#### Lithops Config
 > vi ~/.lithops/config
 ```
 lithops:
