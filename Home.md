@@ -107,6 +107,7 @@ If you see this, that means Lithops is installed and working as intended.
 lithops:
  backend: aws_lambda
  storage: aws_s3
+ data_limit: False
 
 aws:
  access_key_id: AKIA[REDACTED] #changeme
