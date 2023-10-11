@@ -4,7 +4,7 @@ The syntax is heavily inspired (read copied ;)) from `fleex scan` so if you are 
 
 ```bash
 ⚡ python shadowclone.py -h
-usage: cloudcli.py [-h] -i INPUT [-s SPLITNUM] [-o OUTPUT] -c COMMAND
+usage: shadowclone.py [-h] -i INPUT [-s SPLITNUM] [-o OUTPUT] -c COMMAND
 
 optional arguments:
   -h, --help            show this help message and exit
