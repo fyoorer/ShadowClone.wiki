@@ -16,7 +16,7 @@ These are few of the use cases:
 ## Prerequisites
 - AWS/GCP/Azure/IBM cloud Account
 - Docker installed on local machine. (required for initial setup only)
-- Python 3.9
+- Python 3.10
 
 ## Configuration
 There are two parts of configuration - Cloud and Local
@@ -109,6 +109,7 @@ lithops:
  backend: aws_lambda
  storage: aws_s3
  data_limit: False
+ monitoring_interval: 2
 
 aws:
  access_key_id: AKIA[REDACTED] #changeme
@@ -142,7 +143,7 @@ Now we need to build a container image with all our tools baked in which will be
 Build the image using `lithops build` command: 
 
 ```bash
-lithops runtime build sc-runtime -f Dockerfile
+lithops runtime build sc-runtime -f Dockerfile_v0.2
 ```
 
 > The Dockerfile provided in this repo can be treated as a starting point. You are free to add any tools you wish to use. 
